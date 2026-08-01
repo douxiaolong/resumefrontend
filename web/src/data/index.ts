@@ -447,17 +447,17 @@ export const openSourceRepos: OpenSourceRepo[] = [
   },
 ]
 
-export const resumeSkills = [
-  'Java',
-  'Go',
-  'Spring Boot',
-  'Spring Cloud',
-  'MySQL',
-  'Kafka',
-  'Redis',
-  'Docker',
-  'Kubernetes',
-  'Linux',
-  'Nginx',
-  'Git',
+export const resumeSkillGroups = [
+  {
+    label: '后端开发',
+    items: ['Java', 'Go', 'Spring Boot', 'Spring Cloud'],
+  },
+  {
+    label: '数据与中间件',
+    items: ['MySQL', 'Redis', 'Kafka'],
+  },
+  {
+    label: '工程与基础设施',
+    items: ['Docker', 'Kubernetes', 'Linux', 'Nginx', 'Git'],
+  },
 ]

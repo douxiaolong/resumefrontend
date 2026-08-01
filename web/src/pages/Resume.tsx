@@ -1,161 +1,230 @@
-import { Download, Mail, MapPin, Phone } from 'lucide-react'
+import {
+  BriefcaseBusiness,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Phone,
+  Printer,
+  Sparkles,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react'
+import { GithubIcon } from '../components/BrandIcons'
 import {
   education,
   experiences,
-  resumeSkills,
+  resumeSkillGroups,
   siteInfo,
 } from '../data'
 
+type SectionHeadingProps = {
+  id: string
+  eyebrow: string
+  title: string
+  icon: LucideIcon
+}
+
+function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  icon: Icon,
+}: SectionHeadingProps) {
+  return (
+    <div className="resume-section-heading">
+      <span className="resume-section-icon" aria-hidden="true">
+        <Icon className="h-4 w-4" />
+      </span>
+      <div>
+        <p className="resume-section-eyebrow">{eyebrow}</p>
+        <h2 id={id} className="resume-section-title">
+          {title}
+        </h2>
+      </div>
+    </div>
+  )
+}
+
 export default function Resume() {
   return (
-    <div className="bg-slate-50">
-      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="resume-page">
+      <div className="resume-shell relative mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
+        <div className="resume-screen-only mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="mb-1 text-2xl font-bold text-slate-800 sm:text-3xl">
-              简历
-            </h1>
-            <p className="text-sm text-slate-500">
-              {siteInfo.name} · {siteInfo.title}
+            <p className="mb-1 text-xs font-bold tracking-[0.2em] text-purple-500">
+              CURRICULUM VITAE
             </p>
+            <p className="text-sm text-slate-500">个人履历 · 在线阅读与 A4 导出</p>
           </div>
-          <div className="flex gap-2">
+
+          <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-xl bg-purple-500 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-purple-500/25 hover:bg-purple-600"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-purple-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/25 transition hover:-translate-y-0.5 hover:bg-purple-600"
             >
-              <Download className="h-4 w-4" />
-              下载 PDF 简历
+              <Printer className="h-4 w-4" aria-hidden="true" />
+              打印 / 导出 PDF
             </button>
             <a
               href={`mailto:${siteInfo.email}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-purple-500/30 hover:text-purple-600"
             >
-              在线联系
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              发送邮件
             </a>
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          {/* Header */}
-          <div className="border-b border-slate-100 bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-8 text-white sm:px-8">
-            <h2 className="mb-1 text-2xl font-bold">{siteInfo.name}</h2>
-            <p className="mb-4 text-purple-300">{siteInfo.title}</p>
-            <div className="flex flex-wrap gap-4 text-sm text-slate-300">
-              <span className="inline-flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5" />
-                {siteInfo.email}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5" />
-                {siteInfo.phone}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" />
-                {siteInfo.location}
-              </span>
-            </div>
-          </div>
+        <article className="resume-sheet" aria-labelledby="resume-name">
+          <header className="resume-hero">
+            <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" />
+            <div className="resume-hero-glow resume-hero-glow-left" />
+            <div className="resume-hero-glow resume-hero-glow-right" />
 
-          <div className="grid gap-0 md:grid-cols-[1fr_1.4fr]">
-            {/* Left */}
-            <div className="border-b border-slate-100 p-6 sm:p-8 md:border-b-0 md:border-r">
-              <section className="mb-8">
-                <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-800">
-                  基本信息
-                </h3>
-                <dl className="space-y-2.5 text-sm">
-                  <div className="flex gap-2">
-                    <dt className="w-14 shrink-0 text-slate-400">姓名</dt>
-                    <dd className="text-slate-700">{siteInfo.name}</dd>
-                  </div>
-                  <div className="flex gap-2">
-                    <dt className="w-14 shrink-0 text-slate-400">职位</dt>
-                    <dd className="text-slate-700">{siteInfo.title}</dd>
-                  </div>
-                  <div className="flex gap-2">
-                    <dt className="w-14 shrink-0 text-slate-400">邮箱</dt>
-                    <dd className="text-slate-700">{siteInfo.email}</dd>
-                  </div>
-                  <div className="flex gap-2">
-                    <dt className="w-14 shrink-0 text-slate-400">电话</dt>
-                    <dd className="text-slate-700">{siteInfo.phone}</dd>
-                  </div>
-                  <div className="flex gap-2">
-                    <dt className="w-14 shrink-0 text-slate-400">GitHub</dt>
-                    <dd className="text-slate-700">{siteInfo.github}</dd>
-                  </div>
-                </dl>
-              </section>
-
-              <section>
-                <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-800">
-                  技能清单
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {resumeSkills.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-lg bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-600"
-                    >
-                      {s}
-                    </span>
-                  ))}
+            <div className="resume-hero-inner relative grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-end">
+              <div className="min-w-0">
+                <div className="resume-hero-eyebrow">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  BACKEND ENGINEER
                 </div>
+                <h1 id="resume-name" className="resume-name">
+                  {siteInfo.name}
+                </h1>
+                <p className="resume-role">{siteInfo.title}</p>
+                <p className="resume-summary">{siteInfo.heroDesc}</p>
+              </div>
+
+              <div className="resume-contact-grid grid gap-2 sm:grid-cols-2">
+                <a className="resume-contact-card" href={`mailto:${siteInfo.email}`}>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="resume-contact-label">邮箱</span>
+                    <span className="resume-contact-value">{siteInfo.email}</span>
+                  </span>
+                </a>
+                <a className="resume-contact-card" href={`tel:${siteInfo.phone}`}>
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="resume-contact-label">电话</span>
+                    <span className="resume-contact-value">{siteInfo.phone}</span>
+                  </span>
+                </a>
+                <a
+                  className="resume-contact-card"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteInfo.location)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`在地图中查看 ${siteInfo.location}（在新窗口打开）`}
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="resume-contact-label">所在地</span>
+                    <span className="resume-contact-value">{siteInfo.location}</span>
+                  </span>
+                </a>
+                <a
+                  className="resume-contact-card"
+                  href={`https://${siteInfo.github}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`GitHub ${siteInfo.github}（在新窗口打开）`}
+                >
+                  <GithubIcon className="h-4 w-4" aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="resume-contact-label">GitHub</span>
+                    <span className="resume-contact-value">{siteInfo.github}</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <div className="resume-content grid lg:grid-cols-[0.34fr_0.66fr]">
+            <div className="resume-main order-1 lg:order-2">
+              <section aria-labelledby="resume-experience-title">
+                <SectionHeading
+                  id="resume-experience-title"
+                  eyebrow="EXPERIENCE"
+                  title="工作经历"
+                  icon={BriefcaseBusiness}
+                />
+
+                <ol className="resume-timeline">
+                  {experiences.map((experience, index) => (
+                    <li className="resume-experience" key={experience.period}>
+                      <span className="resume-experience-index" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div className="resume-experience-card">
+                        <div className="resume-experience-header">
+                          <div>
+                            <h3 className="resume-experience-company">
+                              {experience.company}
+                            </h3>
+                            <p className="resume-experience-role">{experience.role}</p>
+                          </div>
+                          <span className="resume-experience-period">
+                            {experience.period}
+                          </span>
+                        </div>
+                        <p className="resume-experience-copy">{experience.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </section>
             </div>
 
-            {/* Right */}
-            <div className="p-6 sm:p-8">
-              <section className="mb-8">
-                <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-800">
-                  工作经历
-                </h3>
+            <aside className="resume-sidebar order-2 lg:order-1" aria-label="简历补充信息">
+              <section className="resume-section" aria-labelledby="resume-skills-title">
+                <SectionHeading
+                  id="resume-skills-title"
+                  eyebrow="EXPERTISE"
+                  title="技术能力"
+                  icon={Wrench}
+                />
+
                 <div className="space-y-5">
-                  {experiences.map((exp, i) => (
-                    <div key={i}>
-                      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-semibold text-slate-800">
-                          {exp.company}
-                        </span>
-                        <span className="text-xs text-slate-400">
-                          {exp.period}
-                        </span>
-                      </div>
-                      <p className="mb-1 text-sm font-medium text-purple-500">
-                        {exp.role}
-                      </p>
-                      <p className="text-sm leading-relaxed text-slate-500">
-                        {exp.desc}
-                      </p>
+                  {resumeSkillGroups.map((group) => (
+                    <div className="resume-skill-group" key={group.label}>
+                      <h3 className="resume-skill-group-title">{group.label}</h3>
+                      <ul className="flex flex-wrap gap-2" aria-label={`${group.label}技能`}>
+                        {group.items.map((skill) => (
+                          <li className="resume-skill-pill" key={skill}>
+                            <span aria-hidden="true" />
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   ))}
                 </div>
               </section>
 
-              <section>
-                <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-800">
-                  教育经历
-                </h3>
-                <div>
-                  <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-semibold text-slate-800">
-                      {education.school}
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      {education.period}
-                    </span>
+              <section className="resume-section" aria-labelledby="resume-education-title">
+                <SectionHeading
+                  id="resume-education-title"
+                  eyebrow="EDUCATION"
+                  title="教育经历"
+                  icon={GraduationCap}
+                />
+
+                <div className="resume-education-card">
+                  <div className="resume-education-mark" aria-hidden="true">
+                    <GraduationCap className="h-5 w-5" />
                   </div>
-                  <p className="mb-1 text-sm font-medium text-purple-500">
-                    {education.degree}
-                  </p>
-                  <p className="text-sm text-slate-500">{education.major}</p>
+                  <div>
+                    <span className="resume-education-period">{education.period}</span>
+                    <h3 className="resume-education-school">{education.school}</h3>
+                    <p className="resume-education-degree">{education.degree}</p>
+                    <p className="resume-education-copy">{education.major}</p>
+                  </div>
                 </div>
               </section>
-            </div>
+            </aside>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   )

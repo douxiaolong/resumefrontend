@@ -43,7 +43,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-all ${
+      className={`print-hidden sticky top-0 z-50 border-b backdrop-blur-xl transition-all ${
         scrolled
           ? 'border-white/10 bg-navy-900/92 shadow-lg shadow-navy-950/10'
           : 'border-white/5 bg-navy-900'

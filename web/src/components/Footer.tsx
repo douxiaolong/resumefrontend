@@ -5,7 +5,7 @@ import { GithubIcon } from './BrandIcons'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-navy-950 text-slate-400">
+    <footer className="print-hidden border-t border-white/5 bg-navy-950 text-slate-400">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto_auto] md:gap-16">
         <div className="max-w-sm">
           <Link to="/" className="mb-4 inline-flex items-center gap-3 text-white">
